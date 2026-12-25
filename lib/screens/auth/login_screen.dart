@@ -59,11 +59,13 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  // One-tap shortcut into the shared demo account — for quickly showing
-  // the app without typing credentials each time.
+  // One-tap demo login. Credentials are supplied at build time and are never
+  // stored in the source: --dart-define=DEMO_EMAIL=... --dart-define=DEMO_PASSWORD=...
+  static const _demoEmail = String.fromEnvironment('DEMO_EMAIL');
+  static const _demoPassword = String.fromEnvironment('DEMO_PASSWORD');
   Future<void> quickDemoLogin() async {
-    email.text = 'demo.susanah@cvora.app';
-    password.text = 'Cvora#2026Demo';
+    email.text = _demoEmail;
+    password.text = _demoPassword;
     await login();
   }
 
@@ -147,6 +149,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             const SizedBox(height: 16),
             PrimaryButton(label: 'Login', onPressed: login, isLoading: loading),
+            if (_demoEmail.isNotEmpty) ...[
             const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
@@ -157,6 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 label: const Text('Quick Demo Login'),
               ),
             ),
+            ],
             const SizedBox(height: 12),
             Center(
               child: TextButton(

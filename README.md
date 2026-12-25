@@ -132,9 +132,12 @@ firestore.rules / firestore.indexes.json / firebase.json / .firebaserc
 
 ## Demo account
 
-For quick testing/demos, the login screen has a **Quick Demo Login**
-button that signs in as a shared demo account (`demo.susanah@cvora.app`)
-in one tap — already set up with a real imported CV.
+The **Quick Demo Login** button appears only when a demo account is supplied at
+build time. Credentials are never stored in this repository:
+
+```bash
+flutter run --dart-define=DEMO_EMAIL=<email> --dart-define=DEMO_PASSWORD=<password>
+```
 
 ## Notes
 

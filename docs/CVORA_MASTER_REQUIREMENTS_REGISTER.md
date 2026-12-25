@@ -50,7 +50,7 @@ See `CVORA_BRANDING_VERIFICATION.md` for full detail.
 | AUTH-4 | "Remember me" / session persistence across restart | `PreferencesService` stores the flag; `SplashScreen` checks `AuthService.isLoggedIn()` on cold start | Verified empirically all session: the app has repeatedly cold-started straight into Home as the logged-in demo user | PASS |
 | AUTH-5 | Logout | `AuthService.logout()` → Firebase `signOut`, routes to `/login` | Code review | PASS (previously verified in-session) |
 | AUTH-6 | Two-step signup (account → career goals) | `CreateAccountScreen` → `CareerGoalsScreen`, writes `userProfiles/{uid}` | Code review | PARTIAL — not live end-to-end tested this pass |
-| AUTH-7 | Quick Demo Login | One-tap login as `demo.susanah@cvora.app` | Used successfully dozens of times this session as the primary test account | PASS |
+| AUTH-7 | Quick Demo Login | One-tap login to a demo account supplied at build time | Used successfully dozens of times this session as the primary test account | PASS |
 
 ## 6. User Profiles
 
