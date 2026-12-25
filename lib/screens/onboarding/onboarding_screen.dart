@@ -147,18 +147,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   const SizedBox(height: 30),
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       TextButton(
                         onPressed: _skipOnboarding,
                         child: const Text('Skip'),
                       ),
-                      const Spacer(),
-                      FilledButton(
-                        onPressed: _nextPage,
-                        child: Text(
-                          currentPage == onboardingItems.length - 1
-                              ? 'Get Started'
-                              : 'Next',
+                      SizedBox(
+                        width: 140,
+                        height: 48,
+                        child: FilledButton(
+                          onPressed: _nextPage,
+                          child: Text(
+                            currentPage == onboardingItems.length - 1
+                                ? 'Get Started'
+                                : 'Next',
+                          ),
                         ),
                       ),
                     ],
